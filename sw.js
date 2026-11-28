@@ -1,6 +1,6 @@
-const V='unchessable-v3';
+const V='unchessable-v4';
 const APP=['./','index.html','app.js','manifest.json','icon.svg','icon-192.png','icon-512.png','vendor/chess.js'];
-const STATIC=['fonts/Archivo-latin-wdth.woff2','engine/stockfish-19-lite.js','engine/stockfish-19-lite.wasm','engine/stockfish-19-lite-single.js','engine/stockfish-19-lite-single.wasm','engine/stockfish-19-asm.js',
+const STATIC=['fonts/Onest-latin-wght.woff2','fonts/Syne-latin-wght.woff2','engine/stockfish-19-lite.js','engine/stockfish-19-lite.wasm','engine/stockfish-19-lite-single.js','engine/stockfish-19-lite-single.wasm','engine/stockfish-19-asm.js',
 'pieces/merida/wK.svg','pieces/merida/wQ.svg','pieces/merida/wR.svg','pieces/merida/wB.svg','pieces/merida/wN.svg','pieces/merida/wP.svg','pieces/merida/bK.svg','pieces/merida/bQ.svg','pieces/merida/bR.svg','pieces/merida/bB.svg','pieces/merida/bN.svg','pieces/merida/bP.svg','pieces/cburnett/wK.svg','pieces/cburnett/wQ.svg','pieces/cburnett/wR.svg','pieces/cburnett/wB.svg','pieces/cburnett/wN.svg','pieces/cburnett/wP.svg','pieces/cburnett/bK.svg','pieces/cburnett/bQ.svg','pieces/cburnett/bR.svg','pieces/cburnett/bB.svg','pieces/cburnett/bN.svg','pieces/cburnett/bP.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll([...APP,...STATIC])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));

@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s), sleep=ms=>new Promise(r=>setTimeout(r,ms))
 const NS='http://www.w3.org/2000/svg';
 
 /* ---------- settings ---------- */
-const DEF={theme:'slate',mode:'auto',pieces:'merida',time:3000,hash:64,thr:Math.min(navigator.hardwareConcurrency||2,8),depth:12,ponder:true,sound:true};
+const DEF={theme:'slate',mode:'dark',pieces:'merida',time:3000,hash:64,thr:Math.min(navigator.hardwareConcurrency||2,8),depth:12,ponder:true,sound:true};
 const set={...DEF,...(()=>{try{return JSON.parse(localStorage.getItem('uc.set')||'{}')}catch{return{}}})()};
 /* v3: map the old board themes, give old saved settings the stronger defaults once */
 if(set.v!==3){set.v=3;if(set.time<3000)set.time=3000;if(!set.pieces)set.pieces='merida';set.theme=({midnight:'slate',emerald:'sage',wood:'walnut'})[set.theme]||set.theme;if(set.depth===14)set.depth=12}
@@ -310,7 +310,7 @@ const CLS={ // g: glyph or svg key, c: colour, k: ink on that colour, t: name, d
 const glyph=(n,z=12)=>SVGI[CLS[n].g]?`<svg viewBox="0 0 24 24" width="${z}" height="${z}" aria-hidden="true"><path d="${SVGI[CLS[n].g]}"/></svg>`:CLS[n].g;
 const badge=n=>`<i class="badge" role="img" style="background:${CLS[n].c};color:${CLS[n].k}" aria-label="${CLS[n].t}" title="${CLS[n].t}">${glyph(n)}</i>`;
 function boardBadge(sq,n){const c=CLS[n],[x,y]=sqXY(sq),cx=x*100+73,cy=y*100+27,g=document.createElementNS(NS,'g');g.setAttribute('class','pop');
- const ink=SVGI[c.g]?`<path d="${SVGI[c.g]}" transform="translate(${cx-13} ${cy-13}) scale(1.08)" fill="${c.k}"/>`:`<text x="${cx}" y="${cy+1}" text-anchor="middle" dominant-baseline="central" font-size="${c.g.length>1?22:27}" font-weight="800" fill="${c.k}" style="font-family:Archivo,system-ui,sans-serif">${c.g}</text>`;
+ const ink=SVGI[c.g]?`<path d="${SVGI[c.g]}" transform="translate(${cx-13} ${cy-13}) scale(1.08)" fill="${c.k}"/>`:`<text x="${cx}" y="${cy+1}" text-anchor="middle" dominant-baseline="central" font-size="${c.g.length>1?22:27}" font-weight="800" fill="${c.k}" style="font-family:Onest,system-ui,sans-serif">${c.g}</text>`;
  g.innerHTML=`<circle cx="${cx}" cy="${cy}" r="21" fill="${c.c}" stroke="#fff" stroke-width="3"/>${ink}`;return g}
 function drawQual(r){const n={};for(const k in CLS)n[k]={w:0,b:0};r.cls.forEach((c,i)=>n[c.name][r.hist[i].color]++);
  $('#qual').innerHTML=Object.keys(CLS).filter(k=>n[k].w+n[k].b).map(k=>`<div class="qr"><b>${n[k].w}</b><span>${badge(k)}${CLS[k].t.replace(' move','')}</span><b>${n[k].b}</b></div>`).join('')}
